@@ -34,13 +34,11 @@ export const getLoterraStaking = async (address: string) => {
       },
     };
 
-
     const holderLPMsg = {
       holder: {
         address: address,
       },
     };
-
 
     const claimsLpMsg = {
       claims: {
@@ -49,11 +47,10 @@ export const getLoterraStaking = async (address: string) => {
     };
 
     const state_lp_stakingMsg = {
-      state: {}
-    }
+      state: {},
+    };
 
-
-    console.log(address )
+    console.log(address);
 
     const poolInfoRequest = getPoolInfo(contracts.pool);
     const holderRequest = wasmStoreRequest(contracts.staking, holderMsg);
@@ -64,31 +61,48 @@ export const getLoterraStaking = async (address: string) => {
     const claimsLp = wasmStoreRequest(contracts.loterraStakingLPAddress, claimsLpMsg);
     const state_lp_staking = wasmStoreRequest(contracts.loterraStakingLPAddress, state_lp_stakingMsg);
 
-
-
-
-
-
-
-
-
-
-    
-    const [poolInfo, holderInfo, claimInfo , lpTokenInfo , LPHolderAccruedRewardsInfo , holderLPInfo , claimsLpInfo , state_lp_stakingInfo] = await Promise.all([
+    const [
+      poolInfo,
+      holderInfo,
+      claimInfo,
+      lpTokenInfo,
+      LPHolderAccruedRewardsInfo,
+      holderLPInfo,
+      claimsLpInfo,
+      state_lp_stakingInfo,
+    ] = await Promise.all([
       poolInfoRequest,
       holderRequest,
       claimsRequest,
       lpTokenRequest,
-      LPHolderAccruedRewards , holderLP , claimsLp , state_lp_staking
+      LPHolderAccruedRewards,
+      holderLP,
+      claimsLp,
+      state_lp_staking,
     ]);
+    console.log('>>>> Pool Info' , poolInfo)
 
 
     console.log('>>>> lpTokenInfo', lpTokenInfo);
     console.log('>>>> LPHolderAccruedRewardsInfo', LPHolderAccruedRewardsInfo);
     console.log('>>>> holderLPInfo', holderLPInfo);
-    console.log('>>>>> state_lp_stakingInfo' ,state_lp_stakingInfo)
+    console.log('>>>>> state_lp_stakingInfo', state_lp_stakingInfo);
     console.log('>>>> claimsLpInfo', claimsLpInfo);
 
+    const lpName = 'LOTA Ust';
+    const symbol = 'LOTA';
+    const symbo2 = 'Ust';
+
+
+    if (poolInfo.total_share && state_lp_stakingInfo.total_balance){
+      const ratio = poolInfo.total_share / poolInfo.assets[0].amount
+      var inLota = state_lp_stakingInfo.total_balance / ratio
+      //console.log("state.poolInfo")
+      console.log(inLota )
+      var stakedLp =  div(inLota, UNIT)
+      console.log(">>> StakedLp",stakedLp)
+     }
+    
 
 
     if (holderInfo?.balance && holderInfo?.balance !== '0') {
